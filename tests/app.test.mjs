@@ -59,6 +59,11 @@ test("no hardcoded credentials in shipped files", () => {
   }
 });
 
+test("restore file inputs use unique ids", () => {
+  assert.equal((html.match(/id="restoreFile"/g) || []).length, 1, "only the topbar input keeps restoreFile");
+  assert.match(html, /restoreFileSettings/, "settings page input has its own id");
+});
+
 test("README assets and license exist", () => {
   const readme = readFileSync(join(root, "README.md"), "utf8");
   for (const asset of ["screenshot.png", "pos.png", "LICENSE"]) {
