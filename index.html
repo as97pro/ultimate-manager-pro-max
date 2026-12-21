@@ -4,7 +4,18 @@
 
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ultimate Manager Pro Max — نظام إدارة ذكي عربي (ERP + POS) في ملف HTML واحد: لوحة تحكم، نقطة بيع، مخزون، فواتير، مشتريات، عملاء، موردون، موظفون، فروع وتقارير. يعمل دون خادم ويحفظ البيانات محليًا.">
+  <meta name="theme-color" content="#0a0e1a">
+  <link rel="canonical" href="https://as97pro.github.io/ultimate-manager-pro-max/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ultimate Manager Pro Max">
+  <meta property="og:title" content="Ultimate Manager Pro Max — نظام الإدارة الذكي الشامل">
+  <meta property="og:description" content="ERP + POS عربي متكامل في ملف HTML واحد: نقطة بيع، مخزون، فواتير، مشتريات، تقارير وتحليلات ذكية. يعمل دون خادم.">
+  <meta property="og:url" content="https://as97pro.github.io/ultimate-manager-pro-max/">
+  <meta property="og:image" content="https://as97pro.github.io/ultimate-manager-pro-max/screenshot.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0e1a'/%3E%3Crect x='14' y='36' width='8' height='14' rx='2' fill='%23f5b942'/%3E%3Crect x='28' y='26' width='8' height='24' rx='2' fill='%23f5b942'/%3E%3Crect x='42' y='16' width='8' height='34' rx='2' fill='%23f5b942'/%3E%3C/svg%3E">
   <title>Ultimate Manager Pro Max — نظام الإدارة الذكي الشامل</title>
   <link rel="preconnect" href="https://fonts.googleapis.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
@@ -6916,7 +6927,7 @@
     }
     function fmt(n) { return Number(n || 0).toLocaleString('ar-EG', { maximumFractionDigits: 1 }); }
     function money(n) { return fmt(n) + ' ' + (DB ? DB.settings.currency : 'ج.م'); }
-    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": '&#39;' }[c])); }
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
     function rnd(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
     function pick(arr) { return arr[rnd(0, arr.length - 1)]; }
 
@@ -10651,9 +10662,9 @@
     var AI_CHAT_STATE = {
       messages: [],
       initialized: false,
-      geminiKey: (DB.settings && DB.settings.geminiKey) || '',
+      geminiKey: (DB && DB.settings && DB.settings.geminiKey) || '',
       geminiModel: 'gemini-3.5-flash',
-      apiMode: (DB.settings && DB.settings.aiApiMode) || 'local',
+      apiMode: (DB && DB.settings && DB.settings.aiApiMode) || 'local',
       loading: false,
       contextBuilt: false,
       lastDate: null,
